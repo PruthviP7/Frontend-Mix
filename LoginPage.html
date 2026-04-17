@@ -1,81 +1,242 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Login Page</title>
     <style>
-        :root{
-            --bg:#f3f7fb;
-            --accent:#4f46e5;
-            --muted:#6b7280;
-            --card-bg:#ffffff;
+        :root {
+            --bg: #f3f7fb;
+            --accent: #4f46e5;
+            --muted: #6b7280;
+            --card-bg: #ffffff;
         }
-        *{box-sizing:border-box}
-        html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
-        body{background:var(--bg);display:flex;align-items:stretch;min-height:100vh;color:#111}
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        body {
+            background: var(--bg);
+            display: flex;
+            align-items: stretch;
+            min-height: 100vh;
+            color: #111
+        }
 
         /* Layout */
-        .split-row{display:flex;flex:1;min-height:100vh}
-        .left{width:60%;position:relative;overflow:hidden;background:#ddd center/cover no-repeat}
-        .right{width:40%;display:flex;align-items:center;justify-content:center;padding:48px 32px;background:linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.9));}
+        .split-row {
+            display: flex;
+            flex: 1;
+            min-height: 100vh
+        }
+
+        .left {
+            width: 60%;
+            position: relative;
+            overflow: hidden;
+            background: #ddd center/cover no-repeat
+        }
+
+        .right {
+            width: 40%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 32px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.9));
+        }
 
         /* Left content (image + overlay) */
-        .left .image{
-            position:absolute;inset:0;background-image:linear-gradient(135deg, rgba(79,70,229,0.18), rgba(14,165,233,0.12)), url('https://via.placeholder.com/1400x1000?text=Image+Area');
-            background-size:cover;background-position:center;
-            display:flex;align-items:center;justify-content:center;
+        .left .image {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(135deg, rgba(79, 70, 229, 0.18), rgba(14, 165, 233, 0.12)), url('https://via.placeholder.com/1400x1000?text=Image+Area');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        .left .panel{
-            position:relative;z-index:1;padding:48px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,0.35);max-width:520px;
+
+        .left .panel {
+            position: relative;
+            z-index: 1;
+            padding: 48px;
+            color: #fff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+            max-width: 520px;
         }
-        .left h1{margin:0 0 12px;font-size:32px;line-height:1.05}
-        .left p{margin:0;font-size:15px;opacity:0.95}
+
+        .left h1 {
+            margin: 0 0 12px;
+            font-size: 32px;
+            line-height: 1.05
+        }
+
+        .left p {
+            margin: 0;
+            font-size: 15px;
+            opacity: 0.95
+        }
 
         /* Right content (form) */
-        .card{width:100%;max-width:420px;background:var(--card-bg);border-radius:12px;padding:28px 26px;box-shadow:0 6px 30px rgba(16,24,40,0.08);}
-        .brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
-        .logo{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:inline-block}
-        h2{margin:0 0 6px;font-size:20px}
-        .muted{color:var(--muted);font-size:14px;margin-bottom:18px}
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 28px 26px;
+            box-shadow: 0 6px 30px rgba(16, 24, 40, 0.08);
+        }
 
-        form{display:flex;flex-direction:column;gap:12px}
-        label{font-size:13px;color:#111;font-weight:600;margin-bottom:6px;display:block}
-        input[type="email"], input[type="password"]{
-            width:100%;padding:12px 14px;border:1px solid #e6e9ef;border-radius:8px;font-size:14px;background:#fff;
-            outline:none;transition:box-shadow .15s,border-color .15s;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px
         }
-        input:focus{box-shadow:0 4px 14px rgba(79,70,229,0.12);border-color:var(--accent)}
-        .row{display:flex;align-items:center;justify-content:space-between;font-size:14px}
-        .remember{display:flex;align-items:center;gap:10px}
-        .btn{
-            margin-top:6px;padding:12px 14px;border-radius:8px;border:0;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;
-            box-shadow:0 8px 24px rgba(79,70,229,0.14);
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent), #06b6d4);
+            display: inline-block
         }
-        .btn:active{transform:translateY(1px)}
-        .help{margin-top:12px;text-align:center;color:var(--muted);font-size:13px}
+
+        h2 {
+            margin: 0 0 6px;
+            font-size: 20px
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 18px
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        label {
+            font-size: 13px;
+            color: #111;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: block
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e6e9ef;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fff;
+            outline: none;
+            transition: box-shadow .15s, border-color .15s;
+        }
+
+        input:focus {
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.12);
+            border-color: var(--accent)
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .btn {
+            margin-top: 6px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 0;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.14);
+        }
+
+        .btn:active {
+            transform: translateY(1px)
+        }
+
+        .help {
+            margin-top: 12px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px
+        }
 
         /* Responsive */
-        @media (max-width:900px){
-            .left{width:50%}
-            .right{width:50%}
+        @media (max-width:900px) {
+            .left {
+                width: 50%
+            }
+
+            .right {
+                width: 50%
+            }
         }
-        @media (max-width:720px){
-            .split-row{flex-direction:column}
-            .left{width:100%;height:38vh}
-            .right{width:100%;padding:28px}
-            .left .panel{padding:18px}
-            .card{box-shadow:none;border-radius:0}
+
+        @media (max-width:720px) {
+            .split-row {
+                flex-direction: column
+            }
+
+            .left {
+                width: 100%;
+                height: 38vh
+            }
+
+            .right {
+                width: 100%;
+                padding: 28px
+            }
+
+            .left .panel {
+                padding: 18px
+            }
+
+            .card {
+                box-shadow: none;
+                border-radius: 0
+            }
         }
     </style>
 </head>
+
 <body>
     <div class="split-row">
         <aside class="left" aria-hidden="true">
             <div class="image">
                 <div class="panel">
                     <h1>Welcome back</h1>
-                    <p>Sign in to continue to your account. The left side can show an image, illustration or marketing content.</p>
+                    <p>Sign in to continue to your account. The left side can show an image, illustration or marketing
+                        content.</p>
                 </div>
             </div>
         </aside>
@@ -109,15 +270,18 @@
                             <input type="checkbox" name="remember" />
                             <span style="font-size:14px;color:var(--muted)">Remember me</span>
                         </label>
-                        <a href="#" style="color:var(--accent);text-decoration:none;font-weight:600;font-size:14px">Forgot?</a>
+                        <a href="#"
+                            style="color:var(--accent);text-decoration:none;font-weight:600;font-size:14px">Forgot?</a>
                     </div>
 
                     <button class="btn" type="submit">Sign in</button>
                 </form>
 
-                <div class="help">Don't have an account? <a href="#" style="color:var(--accent);text-decoration:none;font-weight:600">Sign up</a></div>
+                <div class="help">Don't have an account? <a href="#"
+                        style="color:var(--accent);text-decoration:none;font-weight:600">Sign up</a></div>
             </div>
         </main>
     </div>
 </body>
+
 </html>
